@@ -851,13 +851,65 @@
     img.src = c.toDataURL("image/png");
   }
 
+  function dataUrlToBlob(dataUrl) {
+    const parts = dataUrl.split(",");
+    const mimeMatch = parts[0].match(/:(.*?);/);
+    const mime = mimeMatch ? mimeMatch[1] : "image/jpeg";
+    const bin = atob(parts[1]);
+    const len = bin.length;
+    const bytes = new Uint8Array(len);
+    for (let i = 0; i < len; i++) {
+      bytes[i] = bin.charCodeAt(i);
+    }
+    return new Blob([bytes], { type: mime });
+  }
+
   function downloadCanvas(canvas, suffix) {
     const mime = formatSelect.value;
     const ext = mime === "image/png" ? "png" : "jpg";
+    const fileName = `${state.fileName}-${suffix}.${ext}`;
+    const dataUrl = getEncodedDataUrl(canvas, mime);
+    const blob = dataUrlToBlob(dataUrl);
+
+    const isIOS =
+      /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+    if (isIOS && typeof navigator.share === "function" && typeof File === "function") {
+      try {
+        const file = new File([blob], fileName, { type: mime });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator
+            .share({ files: [file], title: fileName })
+            .catch((err) => {
+              if (err && err.name !== "AbortError") {
+                triggerBlobDownload(blob, fileName, true);
+              }
+            });
+          return;
+        }
+      } catch (_) {
+        // Fallback to blob download below
+      }
+    }
+
+    triggerBlobDownload(blob, fileName, isIOS);
+  }
+
+  function triggerBlobDownload(blob, fileName, openInTabOnIOS) {
+    const blobUrl = URL.createObjectURL(blob);
     const link = document.createElement("a");
-    link.download = `${state.fileName}-${suffix}.${ext}`;
-    link.href = getEncodedDataUrl(canvas, mime);
+    link.href = blobUrl;
+    if (openInTabOnIOS) {
+      link.target = "_blank";
+      link.rel = "noopener";
+    } else {
+      link.download = fileName;
+    }
+    document.body.appendChild(link);
     link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 15000);
   }
 
   // Camera Capture
