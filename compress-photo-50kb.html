@@ -24,6 +24,9 @@
   <meta name="twitter:image" content="https://pixelpass.dpdns.org/og-image.png" />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3Cpath d='M7 19c1.2-2.6 3.1-4 5-4s3.8 1.4 5 4'/%3E%3C/svg%3E" />
+    <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="stylesheet" href="styles.css" />
 
   <script type="application/ld+json">
@@ -288,6 +291,7 @@
           <canvas id="previewCanvas" width="240" height="300"></canvas>
           <div class="preview-meta" id="previewMeta">No photo loaded</div>
           <div class="quality-badge hidden" id="qualityBadge"></div>
+          <button id="compareBtn" type="button" class="btn btn-ghost btn-sm" disabled>👁️ Hold to Compare Original</button>
         </div>
       </section>
 
@@ -312,6 +316,7 @@
           <label class="field-label" for="maxKbSelect">Max File Size Limit (Optional)</label>
           <select id="maxKbSelect" class="select-input">
             <option value="0">No limit (use quality slider)</option>
+                        <option value="20">Under 20 KB (Signatures)</option>
             <option value="50">Under 50 KB</option>
             <option value="100">Under 100 KB</option>
             <option value="200">Under 200 KB</option>
@@ -419,9 +424,12 @@
         <div class="camera-oval" aria-hidden="true"></div>
       </div>
       <div id="cameraError" class="bg-status err hidden"></div>
+      <input type="file" id="nativeCameraInput" accept="image/*" capture="environment" hidden />
       <div class="modal-actions">
+        <button id="switchCameraBtn" type="button" class="btn btn-secondary btn-sm">🔄 Flip</button>
+        <button id="nativeCameraBtn" type="button" class="btn btn-ghost btn-sm">📱 Phone Camera</button>
         <button id="cancelCameraBtn" type="button" class="btn btn-secondary">Cancel</button>
-        <button id="captureBtn" type="button" class="btn btn-primary">Capture Photo</button>
+        <button id="captureBtn" type="button" class="btn btn-primary">Capture</button>
       </div>
     </div>
   </div>

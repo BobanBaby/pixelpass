@@ -1,0 +1,21 @@
+{
+  "name": "PixelPass — Local Passport & ID Photo Studio",
+  "short_name": "PixelPass",
+  "description": "100% local passport, visa, PAN card, and ID photo resizer with AI background removal and print sheets. No server upload.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -603,6 +603,10 @@ input[type="range"] {
   transform: scaleX(-1);
 }
 
+#cameraVideo.rear {
+  transform: none;
+}
+
 .camera-oval {
   position: absolute;
   left: 50%;
@@ -618,8 +622,13 @@ input[type="range"] {
 .modal-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-top: 14px;
+}
+
+.modal-actions #switchCameraBtn {
+  margin-right: auto;
 }
 
 .info-section {

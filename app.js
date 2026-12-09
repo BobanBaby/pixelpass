@@ -28,6 +28,22 @@
       note: "25 × 35 mm • 295 × 413 px @ 300 DPI"
     },
     {
+      id: "in-signature",
+      name: "Signature Strip (45 × 20 mm / PAN & Exam)",
+      w: 45,
+      h: 20,
+      unit: "mm",
+      note: "45 × 20 mm • 531 × 236 px @ 300 DPI"
+    },
+    {
+      id: "ae-visa",
+      name: "UAE / Saudi Visa (40 × 60 mm)",
+      w: 40,
+      h: 60,
+      unit: "mm",
+      note: "40 × 60 mm • 472 × 709 px @ 300 DPI"
+    },
+    {
       id: "in-stamp",
       name: "Stamp Size (20 × 25 mm)",
       w: 20,
@@ -131,6 +147,7 @@
   const sheetCtx = sheetCanvas.getContext("2d");
   const previewMeta = document.getElementById("previewMeta");
   const qualityBadge = document.getElementById("qualityBadge");
+  const compareBtn = document.getElementById("compareBtn");
 
   const formatSelect = document.getElementById("formatSelect");
   const qualityRow = document.getElementById("qualityRow");
@@ -146,6 +163,9 @@
   const closeCameraBtn = document.getElementById("closeCameraBtn");
   const cancelCameraBtn = document.getElementById("cancelCameraBtn");
   const captureBtn = document.getElementById("captureBtn");
+  const switchCameraBtn = document.getElementById("switchCameraBtn");
+  const nativeCameraBtn = document.getElementById("nativeCameraBtn");
+  const nativeCameraInput = document.getElementById("nativeCameraInput");
   const downloadSingleBtn = document.getElementById("downloadSingleBtn");
   const sheetSelect = document.getElementById("sheetSelect");
   const cutLinesToggle = document.getElementById("cutLinesToggle");
@@ -170,6 +190,8 @@
     stampName: "",
     stampDate: "",
     cameraStream: null,
+    cameraFacing: "user",
+    comparingOriginal: false,
     fileName: "photo",
     presetId: defaultPreset,
     zoom: 1,
@@ -266,6 +288,7 @@
       brightnessRange,
       contrastRange,
       removeBgBtn,
+      compareBtn,
       downloadSingleBtn,
       downloadSheetBtn
     ].forEach((el) => {
@@ -335,15 +358,18 @@
     ctx.fillStyle = state.bgColor;
     ctx.fillRect(0, 0, outW, outH);
 
-    if (state.img) {
-      ctx.filter = `brightness(${state.brightness}%) contrast(${state.contrast}%)`;
+    const activeImg = state.comparingOriginal && state.originalImg ? state.originalImg : state.img;
+    if (activeImg) {
+      ctx.filter = state.comparingOriginal
+        ? "none"
+        : `brightness(${state.brightness}%) contrast(${state.contrast}%)`;
       ctx.translate(outW / 2 + state.offsetX * ratio, outH / 2 + state.offsetY * ratio);
       const totalRad = ((state.stepRotate + state.fineRotate) * Math.PI) / 180;
       ctx.rotate(totalRad);
       const scale = state.baseScale * state.zoom * ratio;
       ctx.scale(state.flipH ? -scale : scale, scale);
-      const dims = getImgDims(state.img);
-      ctx.drawImage(state.img, -dims.w / 2, -dims.h / 2);
+      const dims = getImgDims(activeImg);
+      ctx.drawImage(activeImg, -dims.w / 2, -dims.h / 2);
     }
     ctx.restore();
 
@@ -913,20 +939,29 @@
   }
 
   // Camera Capture
-  async function openCamera() {
+  async function startCameraStream() {
+    if (state.cameraStream) {
+      state.cameraStream.getTracks().forEach((t) => t.stop());
+      state.cameraStream = null;
+    }
     cameraError.classList.add("hidden");
-    cameraModal.classList.remove("hidden");
+    cameraVideo.classList.toggle("rear", state.cameraFacing === "environment");
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 960 } },
+        video: { facingMode: state.cameraFacing, width: { ideal: 1280 }, height: { ideal: 960 } },
         audio: false
       });
       state.cameraStream = stream;
       cameraVideo.srcObject = stream;
     } catch (err) {
-      cameraError.textContent = "Camera access denied or unavailable in this browser.";
+      cameraError.textContent = "Live camera blocked/unavailable — tap '📱 Phone Camera' below to use your device camera.";
       cameraError.classList.remove("hidden");
     }
+  }
+
+  async function openCamera() {
+    cameraModal.classList.remove("hidden");
+    await startCameraStream();
   }
 
   function closeCamera() {
@@ -944,9 +979,11 @@
     c.width = cameraVideo.videoWidth;
     c.height = cameraVideo.videoHeight;
     const ctx = c.getContext("2d");
-    // Mirror horizontally to match preview
-    ctx.translate(c.width, 0);
-    ctx.scale(-1, 1);
+    if (state.cameraFacing === "user") {
+      // Mirror horizontally to match selfie preview
+      ctx.translate(c.width, 0);
+      ctx.scale(-1, 1);
+    }
     ctx.drawImage(cameraVideo, 0, 0);
     closeCamera();
 
@@ -1064,7 +1101,30 @@
   closeCameraBtn.addEventListener("click", closeCamera);
   cancelCameraBtn.addEventListener("click", closeCamera);
   captureBtn.addEventListener("click", captureFromCamera);
+  switchCameraBtn.addEventListener("click", async () => {
+    state.cameraFacing = state.cameraFacing === "user" ? "environment" : "user";
+    await startCameraStream();
+  });
+  nativeCameraBtn.addEventListener("click", () => nativeCameraInput.click());
+  nativeCameraInput.addEventListener("change", (e) => {
+    if (e.target.files[0]) {
+      closeCamera();
+      loadImageFromFile(e.target.files[0]);
+    }
+  });
   autoFaceBtn.addEventListener("click", autoCenterFace);
+
+  // Hold to Compare Original
+  function setComparing(active) {
+    if (!state.originalImg || state.comparingOriginal === active) return;
+    state.comparingOriginal = active;
+    renderEditor();
+    renderPreview();
+  }
+  compareBtn.addEventListener("pointerdown", () => setComparing(true));
+  compareBtn.addEventListener("pointerup", () => setComparing(false));
+  compareBtn.addEventListener("pointerleave", () => setComparing(false));
+  compareBtn.addEventListener("pointercancel", () => setComparing(false));
 
   presetSelect.addEventListener("change", () => {
     state.presetId = presetSelect.value;
@@ -1333,4 +1393,8 @@
   initPresets();
   customSizeBox.classList.toggle("hidden", state.presetId !== "custom");
   renderAll();
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
 })();
