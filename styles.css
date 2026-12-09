@@ -74,11 +74,12 @@ body {
   gap: 8px;
   background: #ecfdf5;
   color: #065f46;
-  border: 1px solid #a7f3d0;
+  border: 1px solid #6ee7b7;
   border-radius: 999px;
-  padding: 6px 14px;
-  font-size: 0.8rem;
-  font-weight: 500;
+  padding: 7px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: 0 1px 2px rgba(6, 95, 70, 0.08);
 }
 
 .privacy-pill .dot {
@@ -86,6 +87,48 @@ body {
   height: 8px;
   border-radius: 50%;
   background: var(--success);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+.privacy-banner {
+  background: linear-gradient(90deg, #ecfdf5 0%, #eff6ff 100%);
+  border-bottom: 1px solid #bbf7d0;
+  padding: 10px 24px;
+}
+
+.privacy-banner-inner {
+  max-width: 1520px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.privacy-headline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #065f46;
+}
+
+.privacy-points {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.privacy-points span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 
 .workspace {
@@ -723,6 +766,16 @@ input[type="range"] {
   .privacy-pill {
     font-size: 0.72rem;
     padding: 4px 10px;
+  }
+  .privacy-banner {
+    padding: 8px 14px;
+  }
+  .privacy-headline {
+    font-size: 0.8rem;
+  }
+  .privacy-points {
+    gap: 10px;
+    font-size: 0.74rem;
   }
   .workspace {
     padding: 10px 12px 24px;
