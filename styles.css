@@ -679,6 +679,29 @@ input[type="range"] {
   font-size: 0.82rem;
 }
 
+.tool-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.tool-links a {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--accent-bg);
+  color: var(--primary);
+  border: 1px solid #bfdbfe;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.tool-links a:hover {
+  background: #dbeafe;
+}
+
 @media (max-width: 1120px) {
   .workspace {
     grid-template-columns: 1fr;

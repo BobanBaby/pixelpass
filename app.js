@@ -152,6 +152,9 @@
   const downloadSheetBtn = document.getElementById("downloadSheetBtn");
 
   // Application State
+  const defaultPreset = document.body.dataset.defaultPreset || "in-eu-passport";
+  const defaultMaxKb = document.body.dataset.defaultMaxkb || "0";
+
   const state = {
     img: null,
     originalImg: null,
@@ -168,7 +171,7 @@
     stampDate: "",
     cameraStream: null,
     fileName: "photo",
-    presetId: "in-eu-passport",
+    presetId: defaultPreset,
     zoom: 1,
     baseScale: 1,
     offsetX: 0, // relative to crop center in output-px-space or stage-space
@@ -1271,6 +1274,11 @@
   });
 
   // Boot
+  if (defaultMaxKb && defaultMaxKb !== "0") {
+    maxKbSelect.value = defaultMaxKb;
+    qualityRange.disabled = true;
+  }
   initPresets();
+  customSizeBox.classList.toggle("hidden", state.presetId !== "custom");
   renderAll();
 })();

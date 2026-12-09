@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>35×45 mm Passport Photo Maker (India, UK, Schengen) — PixelPass</title>
+  <meta name="description" content="Crop and resize photos to 35×45 mm (413×531 px @ 300 DPI) for India, UK, Europe, and Schengen passports and visas. 100% local in-browser processing." />
+  <meta name="keywords" content="35x45mm photo maker, 35x45 passport photo resizer, India passport photo size, UK passport photo online, Schengen visa photo 35x45" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="canonical" href="https://pixelpass.dpdns.org/35x45mm-passport-photo.html" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pixelpass.dpdns.org/35x45mm-passport-photo.html" />
+  <meta property="og:title" content="35×45 mm Passport Photo Maker (India, UK, Schengen) — PixelPass" />
+  <meta property="og:description" content="Crop and resize photos to 35×45 mm (413×531 px @ 300 DPI) for India, UK, Europe, and Schengen passports and visas. 100% local in-browser processing." />
+  <meta property="og:image" content="https://pixelpass.dpdns.org/og-image.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="35×45 mm Passport Photo Maker (India, UK, Schengen) — PixelPass" />
+  <meta name="twitter:description" content="Crop and resize photos to 35×45 mm (413×531 px @ 300 DPI) for India, UK, Europe, and Schengen passports and visas. 100% local in-browser processing." />
+  <meta name="twitter:image" content="https://pixelpass.dpdns.org/og-image.png" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3Cpath d='M7 19c1.2-2.6 3.1-4 5-4s3.8 1.4 5 4'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <script type="application/ld+json">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "PixelPass",
+        "url": "https://pixelpass.dpdns.org/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "100% local browser-based photo resizer and passport, visa, and ID photo maker with AI background removal, KB file size optimizer, and printable sheet generator."
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are my photos uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Cropping, resizing, background removal, face centering, and print sheet generation all run locally in your browser."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I resize or compress a photo under 50 KB or 100 KB?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Under 5. Download, choose Max File Size Limit (Under 50 KB, 100 KB, or 200 KB) and PixelPass automatically tunes JPEG quality to stay below your limit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I resize an image to custom dimensions in pixels, mm, or inches?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Select Custom Size in the Photo Size Preset dropdown and enter any width and height in mm, inches, or pixels."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I print multiple passport photos on one sheet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Switch to the Print Sheet Preview tab, pick 4 × 6 in, 5 × 7 in, or A4 paper, and click Download Print Sheet."
+            }
+          }
+        ]
+      }
+    ]
+  </script>
+</head>
+<body data-default-preset="in-eu-passport" data-default-maxkb="0">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="3"/>
+          <circle cx="12" cy="10" r="3"/>
+          <path d="M7 19c1.2-2.6 3.1-4 5-4s3.8 1.4 5 4"/>
+        </svg>
+      </div>
+      <div>
+        <h1>PixelPass — 35×45 mm Passport Photo Studio</h1>
+        <p class="tagline">India, UK &amp; Schengen Standard (413×531 px) • 100% Local</p>
+      </div>
+    </div>
+    <div class="privacy-pill" title="All image processing happens in your browser using HTML5 Canvas. Nothing is ever uploaded.">
+      <span class="dot"></span>
+      <span>Runs locally on your device — no server upload</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Column: Controls -->
+    <aside class="panel controls-panel">
+      <section class="control-group">
+        <h2>1. Choose Photo</h2>
+        <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Select or drop a photo">
+          <input type="file" id="fileInput" accept="image/*" hidden />
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <span class="drop-title">Click to choose or drag &amp; drop</span>
+          <span class="drop-sub">JPG, PNG, WEBP — stays in your browser</span>
+        </div>
+        <div class="file-actions">
+          <button id="cameraBtn" type="button" class="btn btn-ghost btn-sm">📷 Camera</button>
+          <button id="sampleBtn" type="button" class="btn btn-ghost btn-sm">Sample</button>
+          <button id="resetAllBtn" type="button" class="btn btn-ghost btn-sm" disabled>Reset</button>
+        </div>
+      </section>
+
+      <section class="control-group">
+        <h2>2. Photo Size Preset</h2>
+        <label class="field-label" for="presetSelect">Document / Standard</label>
+        <select id="presetSelect" class="select-input"></select>
+
+        <div id="customSizeBox" class="custom-size-grid hidden">
+          <div>
+            <label class="field-label" for="customW">Width</label>
+            <input type="number" id="customW" min="10" max="5000" step="0.5" value="35" class="text-input" />
+          </div>
+          <div>
+            <label class="field-label" for="customH">Height</label>
+            <input type="number" id="customH" min="10" max="5000" step="0.5" value="45" class="text-input" />
+          </div>
+          <div>
+            <label class="field-label" for="customUnit">Unit</label>
+            <select id="customUnit" class="select-input">
+              <option value="mm">mm</option>
+              <option value="in">in</option>
+              <option value="px">px</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="spec-badge" id="specBadge"></div>
+      </section>
+
+      <section class="control-group">
+        <h2>3. Adjust Photo</h2>
+
+        <div class="slider-row">
+          <div class="slider-head">
+            <label for="zoomRange">Zoom</label>
+            <span id="zoomVal">100%</span>
+          </div>
+          <input type="range" id="zoomRange" min="0.2" max="4" step="0.01" value="1" disabled />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-head">
+            <label for="rotateRange">Straighten / Rotate</label>
+            <span id="rotateVal">0°</span>
+          </div>
+          <input type="range" id="rotateRange" min="-45" max="45" step="0.5" value="0" disabled />
+        </div>
+
+        <div class="quick-actions">
+          <button id="rotLeftBtn" type="button" class="btn btn-secondary btn-sm" disabled title="Rotate 90° left">↺ 90°</button>
+          <button id="rotRightBtn" type="button" class="btn btn-secondary btn-sm" disabled title="Rotate 90° right">↻ 90°</button>
+          <button id="flipHBtn" type="button" class="btn btn-secondary btn-sm" disabled title="Flip horizontally">⇄ Flip</button>
+          <button id="centerBtn" type="button" class="btn btn-secondary btn-sm" disabled title="Center & fit photo">⌖ Fit</button>
+        </div>
+        <button id="autoFaceBtn" type="button" class="btn btn-secondary btn-sm btn-full" disabled title="Detect face locally and align eyes to guide">
+          🎯 Auto-Center Face (Local AI)
+        </button>
+
+        <div class="slider-row">
+          <div class="slider-head">
+            <label for="brightnessRange">Brightness</label>
+            <span id="brightnessVal">100%</span>
+          </div>
+          <input type="range" id="brightnessRange" min="60" max="150" step="1" value="100" disabled />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-head">
+            <label for="contrastRange">Contrast</label>
+            <span id="contrastVal">100%</span>
+          </div>
+          <input type="range" id="contrastRange" min="60" max="150" step="1" value="100" disabled />
+        </div>
+
+        <div class="bg-row">
+          <label class="field-label">Background Removal (Local AI)</label>
+          <div class="bg-remove-actions">
+            <button id="removeBgBtn" type="button" class="btn btn-secondary btn-sm" disabled>
+              ✨ Remove Background
+            </button>
+            <button id="restoreBgBtn" type="button" class="btn btn-ghost btn-sm hidden">
+              Restore
+            </button>
+          </div>
+          <div id="bgStatus" class="bg-status">Runs locally in browser — photo is never uploaded</div>
+          <div id="featherRow" class="slider-row hidden">
+            <div class="slider-head">
+              <label for="featherRange">Edge Softness</label>
+              <span id="featherVal">2 px</span>
+            </div>
+            <input type="range" id="featherRange" min="0" max="6" step="0.5" value="2" />
+          </div>
+        </div>
+
+        <div class="bg-row">
+          <label class="field-label" for="bgColor">Canvas Background</label>
+          <div class="bg-swatches">
+            <button type="button" class="swatch active" data-color="#ffffff" style="background:#ffffff" title="White"></button>
+            <button type="button" class="swatch" data-color="#f1f5f9" style="background:#f1f5f9" title="Off-White"></button>
+            <button type="button" class="swatch" data-color="#dbeafe" style="background:#dbeafe" title="Light Blue"></button>
+            <input type="color" id="bgColor" value="#ffffff" title="Custom background color" />
+          </div>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="guidesToggle" checked />
+          <span>Show head &amp; eye alignment guides</span>
+        </label>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="stampToggle" />
+          <span>Add Name &amp; Date strip (for exams)</span>
+        </label>
+        <div id="stampBox" class="stamp-box hidden">
+          <input type="text" id="stampName" class="text-input" placeholder="Full Name" maxlength="36" />
+          <input type="text" id="stampDate" class="text-input" placeholder="DD-MM-YYYY" maxlength="20" />
+        </div>
+      </section>
+    </aside>
+
+    <!-- Center: Interactive Cropper & Live Preview -->
+    <section class="panel stage-panel">
+      <div class="stage-header">
+        <div class="stage-tabs" role="tablist">
+          <button id="tabCrop" type="button" class="tab-btn active" role="tab" aria-selected="true">Adjust &amp; Crop</button>
+          <button id="tabSheet" type="button" class="tab-btn" role="tab" aria-selected="false">Print Sheet Preview</button>
+        </div>
+        <div class="stage-hint" id="stageHint">Drag image to position • Scroll to zoom</div>
+      </div>
+
+      <div id="cropStageWrap" class="canvas-stage">
+        <canvas id="editorCanvas" width="600" height="600"></canvas>
+        <div id="emptyState" class="empty-overlay">
+          <p>Select a photo on the left or drop it here to begin</p>
+        </div>
+      </div>
+
+      <div id="sheetStageWrap" class="canvas-stage hidden">
+        <canvas id="sheetCanvas" width="900" height="600"></canvas>
+      </div>
+    </section>
+
+    <!-- Right Column: Live Output & Download -->
+    <aside class="panel export-panel">
+      <section class="control-group">
+        <h2>4. Live Output</h2>
+        <div class="preview-card">
+          <canvas id="previewCanvas" width="240" height="300"></canvas>
+          <div class="preview-meta" id="previewMeta">No photo loaded</div>
+          <div class="quality-badge hidden" id="qualityBadge"></div>
+        </div>
+      </section>
+
+      <section class="control-group">
+        <h2>5. Download</h2>
+
+        <label class="field-label" for="formatSelect">File Format</label>
+        <select id="formatSelect" class="select-input">
+          <option value="image/jpeg">JPEG (.jpg) — Best for portals</option>
+          <option value="image/png">PNG (.png) — Lossless</option>
+        </select>
+
+        <div class="slider-row" id="qualityRow">
+          <div class="slider-head">
+            <label for="qualityRange">JPEG Quality</label>
+            <span id="qualityVal">92%</span>
+          </div>
+          <input type="range" id="qualityRange" min="50" max="100" step="1" value="92" />
+        </div>
+
+        <div id="targetSizeRow" class="slider-row">
+          <label class="field-label" for="maxKbSelect">Max File Size Limit (Optional)</label>
+          <select id="maxKbSelect" class="select-input">
+            <option value="0">No limit (use quality slider)</option>
+            <option value="50">Under 50 KB</option>
+            <option value="100">Under 100 KB</option>
+            <option value="200">Under 200 KB</option>
+          </select>
+          <div class="size-estimate" id="sizeEstimate"></div>
+        </div>
+
+        <button id="downloadSingleBtn" type="button" class="btn btn-primary btn-full" disabled>
+          Download Single Photo
+        </button>
+
+        <div class="divider"></div>
+
+        <label class="field-label" for="sheetSelect">Printable Multi-Photo Sheet</label>
+        <select id="sheetSelect" class="select-input">
+          <option value="4x6">4 × 6 in (10 × 15 cm) — Photo Paper</option>
+          <option value="5x7">5 × 7 in (13 × 18 cm)</option>
+          <option value="a4">A4 (210 × 297 mm) — Home Printer</option>
+        </select>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="cutLinesToggle" checked />
+          <span>Include light cut lines</span>
+        </label>
+
+        <button id="downloadSheetBtn" type="button" class="btn btn-secondary btn-full" disabled>
+          Download Print Sheet
+        </button>
+      </section>
+    </aside>
+  </main>
+
+  <!-- SEO-friendly Info & FAQ Section -->
+  <section class="info-section" aria-label="How to Resize Photos, Supported Sizes, and Frequently Asked Questions">
+    <div class="info-card">
+      <h2>35 × 45 mm Passport &amp; Visa Photo Guide (India, UK &amp; Schengen)</h2><p>India, UK, Australia, and Schengen visa/passport applications use the 35 × 45 mm format (413 × 531 pixels at 300 DPI). Use the head and eye alignment guides, remove your background locally, and download a single photo or 4×6 / A4 print sheet.</p><h3>How to Resize a Photo Online in 3 Simple Steps</h3>
+      <div class="steps-grid">
+        <div class="step-item">
+          <strong>1. Choose or Snap a Photo</strong>
+          <p>Drop any JPG, PNG, or WEBP image or use your device camera. Nothing is uploaded to a server.</p>
+        </div>
+        <div class="step-item">
+          <strong>2. Pick Size &amp; Adjust</strong>
+          <p>Select a passport/visa preset or enter custom mm, inch, or pixel dimensions. Drag, zoom, center face, or remove background.</p>
+        </div>
+        <div class="step-item">
+          <strong>3. Download or Print</strong>
+          <p>Save a single photo (with optional Under 50 KB / 100 KB limit) or download a 4×6 or A4 print sheet.</p>
+        </div>
+      </div>
+
+      <h3>Supported Passport, Visa &amp; Custom Photo Sizes (300 DPI)</h3>
+      <p>
+        PixelPass processes every photo directly on your device using HTML5 Canvas and local AI — your images are never uploaded to any server.
+      </p>
+      <div class="size-pills">
+        <span><strong>US Passport / Visa:</strong> 2 × 2 in (600 × 600 px)</span>
+        <span><strong>India / UK / Schengen:</strong> 35 × 45 mm (413 × 531 px)</span>
+        <span><strong>India PAN Card:</strong> 25 × 35 mm (295 × 413 px)</span>
+        <span><strong>Stamp Size:</strong> 20 × 25 mm (236 × 295 px)</span>
+        <span><strong>Canada Passport:</strong> 50 × 70 mm (591 × 827 px)</span>
+        <span><strong>China / Japan Visa:</strong> 33 × 48 mm (390 × 567 px)</span>
+        <span><strong>Custom Size:</strong> Any mm, in, or px</span>
+      </div>
+
+      <h3>Frequently Asked Questions</h3>
+      <div class="faq-list">
+        <details>
+          <summary>Are my photos uploaded to a server?</summary>
+          <p>No. Cropping, resizing, background removal, face centering, and print sheet generation all run locally in your browser.</p>
+        </details>
+        <details>
+          <summary>Can I resize or compress a photo under 50 KB or 100 KB for online portals?</summary>
+          <p>Yes. Under <strong>5. Download</strong>, choose <strong>Max File Size Limit</strong> (Under 50 KB, 100 KB, or 200 KB) and PixelPass automatically tunes JPEG quality to stay below your limit.</p>
+        </details>
+        <details>
+          <summary>Can I resize an image to custom dimensions in pixels, mm, or inches?</summary>
+          <p>Yes. Select <strong>Custom Size...</strong> in the Photo Size Preset dropdown and enter any width and height in <code>mm</code>, <code>in</code>, or <code>px</code>.</p>
+        </details>
+        <details>
+          <summary>How do I print multiple passport photos on one sheet?</summary>
+          <p>Switch to the <strong>Print Sheet Preview</strong> tab, pick 4 × 6 in, 5 × 7 in, or A4 paper, and click <strong>Download Print Sheet</strong>.</p>
+        </details>
+      </div>
+
+      <h3>Popular Tools</h3>
+      <nav class="tool-links" aria-label="Specialized Photo Resizer Tools">
+        <a href="index.html">All Passport &amp; ID Presets</a> <a href="us-passport-photo.html">US Passport 2×2 Photo Maker</a>
+        <a href="35x45mm-passport-photo.html">35×45 mm Passport Photo (India/UK/EU)</a>
+        <a href="pan-card-photo-resizer.html">PAN Card Photo Resizer (Under 50 KB)</a>
+        <a href="compress-photo-50kb.html">Compress Photo Under 50 KB</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Camera Capture Modal -->
+  <div id="cameraModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="cameraTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="cameraTitle">Take Photo Locally</h3>
+        <button id="closeCameraBtn" type="button" class="btn btn-ghost btn-sm">✕</button>
+      </div>
+      <div class="camera-view-wrap">
+        <video id="cameraVideo" autoplay playsinline muted></video>
+        <div class="camera-oval" aria-hidden="true"></div>
+      </div>
+      <div id="cameraError" class="bg-status err hidden"></div>
+      <div class="modal-actions">
+        <button id="cancelCameraBtn" type="button" class="btn btn-secondary">Cancel</button>
+        <button id="captureBtn" type="button" class="btn btn-primary">Capture Photo</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
