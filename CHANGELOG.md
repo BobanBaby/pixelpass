@@ -9,4 +9,4 @@ All notable changes to **PixelPass** are documented in this file.
 - **Local AI Features**: In-browser background removal (`ImageSegmenter` with Edge Softness slider and Restore option) and one-click **Auto-Center Face** (`FaceDetector`).
 - **Camera, Stamp & Export Controls**: Webcam/phone camera capture modal, optional **Name & Date** footer strip, 300 DPI sharpness indicator, live estimated file size (`KB`), and automatic JPEG **Max File Size Limit** (`50 KB`, `100 KB`, `200 KB`).
 - **Mobile Optimization**: Reordered stage above controls on small screens, touch-friendly sizing, and two-finger pinch-to-zoom on the editor canvas.
-- **SEO & Branding**: Branded as **PixelPass** (`https://pixelpass.dpdns.org/`) with meta tags, Open Graph/Twitter cards, `WebApplication` JSON-LD schema, FAQ section, `robots.txt`, and `sitemap.xml`.
+- **SEO & Branding**: Branded as **PixelPass** (`https://pixelpass.dpdns.org/`) with meta tags, Open Graph/Twitter cards (`og-image.png`), `WebApplication` & `FAQPage` JSON-LD schemas, 3-step resize guide, FAQ section, `robots.txt`, and `sitemap.xml`.

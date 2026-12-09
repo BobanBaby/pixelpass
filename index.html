@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PixelPass — Free Local Passport &amp; ID Photo Maker (No Upload)</title>
-  <meta name="description" content="Resize, crop, and remove backgrounds for passport, visa, PAN card, and ID photos 100% locally in your browser. No server upload required. Download single photos or printable 4×6 and A4 sheets." />
-  <meta name="keywords" content="PixelPass, passport photo maker, local passport photo resizer, 2x2 photo maker, 35x45mm photo, visa photo editor, PAN card photo size, remove background passport photo, no upload photo resizer" />
+  <title>PixelPass — Free Photo Resizer &amp; Passport Photo Maker (No Upload)</title>
+  <meta name="description" content="Resize, crop, compress under 50KB/100KB, and remove backgrounds for passport, visa, PAN card, or custom photo sizes 100% locally in your browser. No upload required." />
+  <meta name="keywords" content="PixelPass, resize photo online free, photo resizer no upload, compress photo under 50kb, passport photo maker, 2x2 photo maker, 35x45mm photo, visa photo editor, PAN card photo size, remove background passport photo" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#2563eb" />
   <link rel="canonical" href="https://pixelpass.dpdns.org/" />
@@ -13,32 +13,74 @@
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://pixelpass.dpdns.org/" />
-  <meta property="og:title" content="PixelPass — Free Local Passport &amp; ID Photo Maker (No Upload)" />
-  <meta property="og:description" content="Create passport, visa, and ID photos in seconds. 100% private in-browser processing with AI background removal, KB size optimizer, and printable sheets." />
+  <meta property="og:title" content="PixelPass — Free Photo Resizer &amp; Passport Photo Maker (No Upload)" />
+  <meta property="og:description" content="Resize photos to exact mm, inches, pixels, or under 50KB/100KB in seconds. 100% private in-browser processing with AI background removal and printable sheets." />
+  <meta property="og:image" content="https://pixelpass.dpdns.org/og-image.png" />
 
   <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="PixelPass — Free Local Passport &amp; ID Photo Maker" />
-  <meta name="twitter:description" content="Resize, crop, and remove backgrounds for passport &amp; ID photos locally in your browser — no upload required." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PixelPass — Free Photo Resizer &amp; Passport Photo Maker" />
+  <meta name="twitter:description" content="Resize, crop, compress, and remove backgrounds for passport &amp; ID photos locally in your browser — no upload required." />
+  <meta name="twitter:image" content="https://pixelpass.dpdns.org/og-image.png" />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3Cpath d='M7 19c1.2-2.6 3.1-4 5-4s3.8 1.4 5 4'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
 
   <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "PixelPass",
-      "url": "https://pixelpass.dpdns.org/",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "Any (Web Browser)",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "PixelPass",
+        "url": "https://pixelpass.dpdns.org/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "100% local browser-based photo resizer and passport, visa, and ID photo maker with AI background removal, KB file size optimizer, and printable sheet generator."
       },
-      "description": "100% local browser-based passport, visa, and ID photo resizer with AI background removal, KB file size optimizer, and printable sheet generator."
-    }
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are my photos uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Cropping, resizing, background removal, face centering, and print sheet generation all run locally in your browser."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I resize or compress a photo under 50 KB or 100 KB?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Under 5. Download, choose Max File Size Limit (Under 50 KB, 100 KB, or 200 KB) and PixelPass automatically tunes JPEG quality to stay below your limit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I resize an image to custom dimensions in pixels, mm, or inches?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Select Custom Size in the Photo Size Preset dropdown and enter any width and height in mm, inches, or pixels."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I print multiple passport photos on one sheet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Switch to the Print Sheet Preview tab, pick 4 × 6 in, 5 × 7 in, or A4 paper, and click Download Print Sheet."
+            }
+          }
+        ]
+      }
+    ]
   </script>
 </head>
 <body>
@@ -289,9 +331,25 @@
   </main>
 
   <!-- SEO-friendly Info & FAQ Section -->
-  <section class="info-section" aria-label="Supported Photo Sizes and Frequently Asked Questions">
+  <section class="info-section" aria-label="How to Resize Photos, Supported Sizes, and Frequently Asked Questions">
     <div class="info-card">
-      <h2>Supported Passport &amp; ID Photo Sizes (300 DPI)</h2>
+      <h2>How to Resize a Photo Online in 3 Simple Steps</h2>
+      <div class="steps-grid">
+        <div class="step-item">
+          <strong>1. Choose or Snap a Photo</strong>
+          <p>Drop any JPG, PNG, or WEBP image or use your device camera. Nothing is uploaded to a server.</p>
+        </div>
+        <div class="step-item">
+          <strong>2. Pick Size &amp; Adjust</strong>
+          <p>Select a passport/visa preset or enter custom mm, inch, or pixel dimensions. Drag, zoom, center face, or remove background.</p>
+        </div>
+        <div class="step-item">
+          <strong>3. Download or Print</strong>
+          <p>Save a single photo (with optional Under 50 KB / 100 KB limit) or download a 4×6 or A4 print sheet.</p>
+        </div>
+      </div>
+
+      <h3>Supported Passport, Visa &amp; Custom Photo Sizes (300 DPI)</h3>
       <p>
         PixelPass processes every photo directly on your device using HTML5 Canvas and local AI — your images are never uploaded to any server.
       </p>
@@ -302,6 +360,7 @@
         <span><strong>Stamp Size:</strong> 20 × 25 mm (236 × 295 px)</span>
         <span><strong>Canada Passport:</strong> 50 × 70 mm (591 × 827 px)</span>
         <span><strong>China / Japan Visa:</strong> 33 × 48 mm (390 × 567 px)</span>
+        <span><strong>Custom Size:</strong> Any mm, in, or px</span>
       </div>
 
       <h3>Frequently Asked Questions</h3>
@@ -311,8 +370,12 @@
           <p>No. Cropping, resizing, background removal, face centering, and print sheet generation all run locally in your browser.</p>
         </details>
         <details>
-          <summary>Can I compress the photo under 50 KB or 100 KB for online portals?</summary>
+          <summary>Can I resize or compress a photo under 50 KB or 100 KB for online portals?</summary>
           <p>Yes. Under <strong>5. Download</strong>, choose <strong>Max File Size Limit</strong> (Under 50 KB, 100 KB, or 200 KB) and PixelPass automatically tunes JPEG quality to stay below your limit.</p>
+        </details>
+        <details>
+          <summary>Can I resize an image to custom dimensions in pixels, mm, or inches?</summary>
+          <p>Yes. Select <strong>Custom Size...</strong> in the Photo Size Preset dropdown and enter any width and height in <code>mm</code>, <code>in</code>, or <code>px</code>.</p>
         </details>
         <details>
           <summary>How do I print multiple passport photos on one sheet?</summary>
